@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS items (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO items (name)
+SELECT 
+    'Item ' || generate_series(1, 50000)
+ON CONFLICT DO NOTHING;
